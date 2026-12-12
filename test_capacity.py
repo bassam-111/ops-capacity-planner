@@ -85,13 +85,6 @@ def test_empty_tasks_csv():
             os.unlink(path)
 
 
-if __name__ == "__main__":
-    tests = [v for k, v in sorted(globals().items())
-             if k.startswith("test_")]
-    for test in tests:
-        test()
-        print(f"PASS {test.__name__}")
-    print(f"{len(tests)} tests passed.")
 
 
 def test_invalid_effort_raises_not_zero():
@@ -111,3 +104,13 @@ def test_invalid_effort_raises_not_zero():
         finally:
             if path is not None:
                 os.unlink(path)
+
+
+
+if __name__ == "__main__":
+    tests = [v for k, v in sorted(globals().items())
+             if k.startswith("test_")]
+    for test in tests:
+        test()
+        print(f"PASS {test.__name__}")
+    print(f"{len(tests)} tests passed.")
