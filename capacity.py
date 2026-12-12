@@ -33,7 +33,18 @@ def load_tasks(path):
     missing = required - set(df.columns)
     if missing:
         raise ValueError(f"tasks file is missing columns: {sorted(missing)}")
-    df["effort_hours"] = pd.to_numeric(df["effort_hours"], errors="coerce").fillna(0)
+    raw_effort = df["effort_hours"]
+    effort = pd.to_numeric(raw_effort, errors="coerce")
+    # Strict validation: an invalid or negative effort is a data error,
+    # not zero hours — silently zeroing it would understate workload.
+    bad = effort.isna() | (effort < 0)
+    if bad.any():
+        bad_rows = df.loc[bad, ["task_id", "effort_hours"]].to_dict("records")
+        raise ValueError(
+            "Invalid effort_hours (must be a number >= 0): "
+            f"{bad_rows}"
+        )
+    df["effort_hours"] = effort
     df["status"] = df["status"].str.strip().str.lower()
     return df
 

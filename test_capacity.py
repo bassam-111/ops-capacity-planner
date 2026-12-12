@@ -92,3 +92,22 @@ if __name__ == "__main__":
         test()
         print(f"PASS {test.__name__}")
     print(f"{len(tests)} tests passed.")
+
+
+def test_invalid_effort_raises_not_zero():
+    for bad_value in ("abc", "-3"):
+        path = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False) as handle:
+                handle.write("task_id,title,owner,effort_hours,due_date,status\n")
+                handle.write(f"X,Bad task,Bassam,{bad_value},2026-11-10,open\n")
+                path = handle.name
+            try:
+                load_tasks(path)
+            except ValueError as exc:
+                assert "Invalid effort_hours" in str(exc)
+            else:
+                raise AssertionError(f"load_tasks accepted {bad_value!r}")
+        finally:
+            if path is not None:
+                os.unlink(path)
