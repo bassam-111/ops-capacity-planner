@@ -17,7 +17,7 @@ It flags three things an ops lead needs to see before the week starts:
 ```bash
 pip install -r requirements.txt
 python3 capacity.py                    # plan from today, data/tasks.csv
-python3 capacity.py --start 2026-11-09 --capacity 6
+python3 capacity.py --start 2027-01-18 --capacity 6
 python3 capacity.py --tasks my-tasks.csv --out output/
 python3 test_capacity.py               # run the 7 tests
 ```
@@ -28,7 +28,7 @@ python3 test_capacity.py               # run the 7 tests
 
 ```csv
 task_id,title,owner,effort_hours,due_date,status,priority
-T-101,Weekly client status digest,Bassam,4,2026-11-09,open,high
+T-101,Weekly client status digest,Bassam,4,2027-01-18,open,high
 ```
 
 `status` is `open` or `done` (done tasks are excluded from the plan).
@@ -42,11 +42,11 @@ Weekends are skipped when spreading effort; only Mon–Fri count.
 
 ## Sample output
 
-Planning the bundled sample data from 2026-11-06 (capacity 6 hrs/day):
+Planning the bundled sample data from 2027-01-15 (capacity 6 hrs/day):
 
 ```
 OPS CAPACITY PLAN
-Planning from 2026-11-06, daily capacity 6.0 hrs/person
+Planning from 2027-01-15, daily capacity 6.0 hrs/person
 
 Tasks: 12 total, 11 open, 1 done, 53.0 open hours
 
@@ -56,13 +56,13 @@ Load by person:
   Omar: 9.0 hrs planned over 6 working day(s), busiest day 2.3 hrs
 
 Flags (3):
-  - OVERDUE: T-112 'Prepare handover notes for weekend cover' (Ayesha) was due 2026-11-05.
-  - OVERLOADED: Bassam on 2026-11-06 has 12.3 hrs planned (capacity 6.0 hrs).
-  - OVERLOADED: Bassam on 2026-11-09 has 6.3 hrs planned (capacity 6.0 hrs).
+  - OVERDUE: T-112 'Prepare handover notes for weekend cover' (Ayesha) was due 2027-01-14.
+  - OVERLOADED: Bassam on 2027-01-15 has 12.3 hrs planned (capacity 6.0 hrs).
+  - OVERLOADED: Bassam on 2027-01-18 has 6.3 hrs planned (capacity 6.0 hrs).
 ```
 
 The sample data shows the point of the tool: Bassam is double-booked on
-Friday 6 November (an urgent same-day shipment task plus the regular
+Friday 15 January (an urgent same-day shipment task plus the regular
 workload), so that task needs to move or be shared out.
 
 ## Files

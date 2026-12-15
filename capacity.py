@@ -11,7 +11,7 @@ against their daily capacity and flags:
 
 Usage:
     python3 capacity.py                  # plan from today, data/tasks.csv
-    python3 capacity.py --start 2026-11-09 --capacity 6
+    python3 capacity.py --start 2027-01-18 --capacity 6
     python3 capacity.py --tasks my-tasks.csv --out output/
 
 Only the standard library and pandas are used.

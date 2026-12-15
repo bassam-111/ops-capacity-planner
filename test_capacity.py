@@ -59,11 +59,11 @@ def test_overloaded_day_flagged():
 def test_sample_csv_loads_and_plans():
     df = load_tasks("data/tasks.csv")
     assert len(df) == 12
-    day_load, flags = plan_capacity(df, pd.Timestamp("2026-11-06"), 6.0)
+    day_load, flags = plan_capacity(df, pd.Timestamp("2027-01-15"), 6.0)
     assert not day_load.empty
-    report = build_report(df, day_load, flags, pd.Timestamp("2026-11-06"), 6.0)
+    report = build_report(df, day_load, flags, pd.Timestamp("2027-01-15"), 6.0)
     assert "OPS CAPACITY PLAN" in report
-    assert "OVERDUE" in report  # T-112 is due 2026-11-05
+    assert "OVERDUE" in report  # T-112 is due 2027-01-14
 
 
 def test_empty_tasks_csv():
